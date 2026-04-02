@@ -4,6 +4,7 @@ import InputField from "../components/InputField";
 import DropdownField from "../components/DropdownField";
 import { categoryData } from "../utils/categoryData";
 import { mockSummaryData } from "../utils/mockSummaryData";
+import { insertExpense } from "../db/database";
 
 export default function AddExpenseScreen() {
   const defaultCategory = Object.keys(categoryData)[0];
@@ -16,7 +17,21 @@ export default function AddExpenseScreen() {
   const [noteValue, setNoteValue] = useState("");
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [currentMonthDate, setCurrentMonthDate] = useState(new Date());
+  const handleAddExpense = async () => {
+  try {
+    await insertExpense({
+      amount: parseFloat(amount),
+      category,
+      subcategory,
+      note,
+      date: selectedDate
+    });
 
+    alert("Expense saved!");
+  } catch (err) {
+    console.error(err);
+  }
+};
   const totalExpenses = mockSummaryData.reduce(
     (sum, item) => sum + item.amount,
     0
